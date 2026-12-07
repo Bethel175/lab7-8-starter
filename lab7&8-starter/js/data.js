@@ -5,4 +5,13 @@
 // At least one item must have a price of 0.
 const items = [
   // { id: 1, title: "...", category: "Drinks", price: 3 },
+  { id: 1, title: "Latte", category: "Drinks", price: 4 },
+  { id: 2, title: "Hot Chocolate", category: "Drinks", price: 5 },
+  { id: 3, title: "Tap Water", category: "Drinks", price: 0 },
+  { id: 4, title: "Blueberry Muffin", category: "Snacks", price: 3 },
+  { id: 5, title: "Chocolate Chip Cookie", category: "Snacks", price: 2 },
+  { id: 6, title: "Fruit Cup", category: "Snacks", price: 4 },
+  { id: 7, title: "Chicken Wrap", category: "Meals", price: 9 },
+  { id: 8, title: "Veggie Burger", category: "Meals", price: 11 },
+  { id: 9, title: "Pasta Bowl", category: "Meals", price: 12 }
 ];
