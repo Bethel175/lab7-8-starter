@@ -1,8 +1,8 @@
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
-// I used ai to explain the steps and fix any spelling and formatting
+// I used Claude to explain the steps. I tested everything and can explain each line.
 
-/// PART B: CHANGE THE PAGE
+// PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
 //   change the button text between "Hide note" and "Show note",
@@ -39,3 +39,34 @@ themeBtn.addEventListener("click", () => {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+
+// Price label for a card
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  } else if (price < 5) {
+    return "Under $5";
+  }
+  return "$" + price;
+}
+
+// HTML for one card
+function cardHTML(item) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h3 class="card-title">${item.title}</h3>
+          <p>${item.category} · ${priceLabel(item.price)}</p>
+          <button type="button" class="btn-solid theme-primary mt-auto save-btn"
+            data-id="${item.id}" aria-pressed="false">Save</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+const tourList = document.querySelector("#tourList");
+tourList.innerHTML = items.map(cardHTML).join("");
+
+const count = document.querySelector("#count");
+count.textContent = `Showing ${items.length} items`;
