@@ -1,8 +1,8 @@
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
-// I used ai to explain the steps. and fix any spelling and formatting
+// I used ai to explain the steps and fix any spelling and formatting
 
-// PART B: CHANGE THE PAGE
+/// PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
 //   change the button text between "Hide note" and "Show note",
@@ -19,6 +19,15 @@ noteBtn.addEventListener("click", () => {
   const isHidden = note.classList.toggle("d-none");
   noteBtn.textContent = isHidden ? "Show note" : "Hide note";
   noteBtn.setAttribute("aria-expanded", !isHidden);
+});
+
+const themeBtn = document.querySelector("#themeBtn");
+themeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", goDark);
 });
 
 // PART C: CARDS FROM THE ARRAY
